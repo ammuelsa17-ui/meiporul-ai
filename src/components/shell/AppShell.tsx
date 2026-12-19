@@ -314,9 +314,9 @@ export function AppShell({
             </div>
 
             <div className="flex items-center gap-2">
-              <Badge variant="outline" className="hidden md:inline-flex">
-                {datasetVersion}
-              </Badge>
+              <span className="hidden md:inline-flex">
+                <Badge variant="outline">{datasetVersion}</Badge>
+              </span>
               <Link
                 href={`/${locale}/notifications`}
                 className="relative inline-flex h-9 w-9 items-center justify-center rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)]"

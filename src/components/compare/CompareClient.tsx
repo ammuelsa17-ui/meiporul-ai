@@ -374,23 +374,23 @@ export function CompareClient({
             {dict.compare.subtitle}
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <Badge variant="amber">{comparison.datasetVersion}</Badge>
           <Link
             href={`/${locale}/reports?scope=district_comparison&year=${comparison.districtA.year}&districtA=${comparison.districtA.districtId}&districtB=${comparison.districtB.districtId}`}
-            className="inline-flex h-8 items-center gap-1.5 rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--bg-surface)] px-3 text-xs font-semibold hover:bg-[var(--bg-subtle)]"
+            className="inline-flex min-h-8 items-center gap-1.5 whitespace-nowrap rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-semibold hover:bg-[var(--bg-subtle)]"
           >
             <span>{dict.reportsPage.title}</span>
           </Link>
           <Link
             href={`/${locale}/insights?district=${comparison.districtA.districtId}&year=${comparison.districtA.year}&q=${encodeURIComponent(locale === "ta" ? `${comparison.districtA.nameTa} மற்றும் ${comparison.districtB.nameTa} ${comparison.districtA.year} ஒப்பீட்டை விளக்குக` : `Compare ${comparison.districtA.nameEn} and ${comparison.districtB.nameEn} for ${comparison.districtA.year}`)}`}
-            className="inline-flex h-8 items-center gap-1.5 rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--bg-surface)] px-3 text-xs font-semibold hover:bg-[var(--bg-subtle)]"
+            className="inline-flex min-h-8 items-center gap-1.5 whitespace-nowrap rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-semibold hover:bg-[var(--bg-subtle)]"
           >
             <span>{dict.nav.items.insights}</span>
           </Link>
           <Link
             href={`/${locale}/validate?subject=${comparison.districtA.districtId}&comparison=${comparison.districtB.districtId}&year=${comparison.districtA.year}`}
-            className="inline-flex h-8 items-center gap-1.5 rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--bg-surface)] px-3 text-xs font-semibold hover:bg-[var(--bg-subtle)]"
+            className="inline-flex min-h-8 items-center gap-1.5 whitespace-nowrap rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-semibold hover:bg-[var(--bg-subtle)]"
           >
             <Scale className="h-3.5 w-3.5 text-[var(--action-primary)]" aria-hidden="true" />
             <span>{dict.compare.openInValidator}</span>

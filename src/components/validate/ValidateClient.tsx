@@ -456,7 +456,13 @@ export function ValidateClient({
             <SkeletonLoader className="h-64 w-full" />
           ) : (
             <>
-              <Card>
+              <Card
+                className={
+                  result.verdict === "MISLEADING" || result.verdict === "CONTRADICTED"
+                    ? "border-l-4 border-l-[var(--status-warning-border)]"
+                    : "border-l-4 border-l-[var(--action-primary)]"
+                }
+              >
                 <CardHeader className="flex flex-row items-center justify-between gap-2">
                   <div>
                     <CardTitle>{dict.validate.verdicts[result.verdict]}</CardTitle>

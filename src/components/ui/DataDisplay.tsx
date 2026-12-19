@@ -17,20 +17,20 @@ export function MetricCard({
   badge?: string;
 }) {
   return (
-    <Card>
-      <CardContent className="flex flex-col gap-2">
+    <Card className="border-t-2 border-t-[var(--action-primary)] transition-colors duration-150 hover:border-[var(--border-default)]">
+      <CardContent className="flex flex-col gap-2.5">
         <div className="flex items-center justify-between gap-2">
-          <span className="text-xs font-medium uppercase tracking-wider text-[var(--text-muted)]">
+          <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--text-muted)]">
             {label}
           </span>
           {badge && <Badge variant="outline">{badge}</Badge>}
         </div>
-        <div className="flex items-baseline gap-2">
-          <span className="tabular-nums text-2xl font-bold tracking-tight text-[var(--text-primary)]">
+        <div className="flex flex-wrap items-baseline gap-2">
+          <span className="tabular-nums text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-[1.75rem]">
             {value}
           </span>
           {unit && (
-            <span className="text-xs text-[var(--text-muted)]">{unit}</span>
+            <span className="text-xs font-medium text-[var(--text-muted)]">{unit}</span>
           )}
         </div>
       </CardContent>
@@ -54,7 +54,7 @@ export function WarningPanel({
     <div
       role={isWarning ? "alert" : "status"}
       className={cn(
-        "flex items-start gap-3 rounded-[var(--radius-md)] border px-4 py-3 text-sm",
+        "flex items-start gap-3 rounded-[var(--radius-md)] border border-l-4 px-4 py-3 text-sm",
         isWarning
           ? "border-[var(--status-warning-border)] bg-[var(--status-warning-bg)] text-[var(--status-warning-text)]"
           : "border-[var(--status-info-border)] bg-[var(--status-info-bg)] text-[var(--status-info-text)]",
@@ -100,7 +100,7 @@ export function DemoBanner({
 
 export function EvidenceCard({ evidence }: { evidence: EvidenceRecord }) {
   return (
-    <Card className="border-[var(--border-default)]">
+    <Card className="border-[var(--border-default)] border-l-4 border-l-[var(--action-primary)] bg-[var(--bg-subtle)]/40">
       <CardContent className="space-y-3 text-xs">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--text-primary)]">

@@ -436,7 +436,7 @@ export function ExplorerClient({
 
         {/* District Information Panel */}
         <div className="lg:col-span-5">
-          <Card className="h-full">
+          <Card className="lg:sticky lg:top-20">
             <CardHeader>
               <div className="flex items-start justify-between gap-2">
                 <div>

@@ -278,7 +278,7 @@ export function InsightsClient({
                 </Badge>
               </CardHeader>
               <CardContent className="space-y-4">
-                <div className="space-y-2 text-sm leading-relaxed text-[var(--text-primary)]">
+                <div className="space-y-2 border-l-4 border-l-[var(--action-primary)] pl-4 text-sm leading-relaxed text-[var(--text-primary)]">
                   {entry.response.explanationSegments.map((seg, i) => (
                     <p key={i}>{seg}</p>
                   ))}
