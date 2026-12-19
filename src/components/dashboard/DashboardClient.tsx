@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { RotateCcw, Search } from "lucide-react";
@@ -99,29 +99,39 @@ export function DashboardClient({
   const [data, setData] = useState<DashboardInitialData>(initial);
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [retryToken, setRetryToken] = useState(0);
 
-  // Sync URL query parameters without full reload
+  const catalogRef = useRef({
+    districts: initial.districts,
+    categories: initial.categories,
+  });
+  const loadedKeyRef = useRef<string>(
+    `${locale}|${initial.year}|${initial.categoryId}|${initial.districtId}`
+  );
+  const currentSearchString = searchParams.toString();
+
+  // Sync URL query parameters without full reload or redundant identical updates
   useEffect(() => {
     const params = new URLSearchParams();
     params.set("year", String(year));
     if (districtId !== "ALL") params.set("district", districtId);
     if (categoryId !== "ALL") params.set("category", categoryId);
     params.set("metric", metric);
-    router.replace(`/${locale}/dashboard?${params.toString()}`, {
+    const nextQs = params.toString();
+    if (nextQs === currentSearchString) return;
+    router.replace(`/${locale}/dashboard?${nextQs}`, {
       scroll: false,
     });
-  }, [year, districtId, categoryId, metric, locale, router]);
+  }, [year, districtId, categoryId, metric, locale, router, currentSearchString]);
 
-  // Fetch updated deterministic metrics from /api/v1/* when filters change
+  // Fetch updated deterministic metrics from /api/v1/* only when filter key changes
   useEffect(() => {
-    const isInitialMatch =
-      year === initial.year &&
-      categoryId === initial.categoryId &&
-      districtId === initial.districtId &&
-      data === initial;
-    if (isInitialMatch) return;
+    const requestKey = `${locale}|${year}|${categoryId}|${districtId}`;
+    if (retryToken === 0 && loadedKeyRef.current === requestKey) return;
 
-    let cancelled = false;
+    const controller = new AbortController();
+    const { signal } = controller;
+
     async function refresh() {
       setLoading(true);
       setErrorMsg(null);
@@ -137,9 +147,9 @@ export function DashboardClient({
         });
 
         const [ovRes, trRes, mapRes] = await Promise.all([
-          fetch(`/api/v1/overview?${overviewQs.toString()}`),
-          fetch(`/api/v1/trends?${trendsQs.toString()}`),
-          fetch(`/api/v1/map?${overviewQs.toString()}`),
+          fetch(`/api/v1/overview?${overviewQs.toString()}`, { signal }),
+          fetch(`/api/v1/trends?${trendsQs.toString()}`, { signal }),
+          fetch(`/api/v1/map?${overviewQs.toString()}`, { signal }),
         ]);
 
         if (!ovRes.ok || !trRes.ok || !mapRes.ok) {
@@ -152,7 +162,7 @@ export function DashboardClient({
           mapRes.json(),
         ]);
 
-        if (cancelled) return;
+        if (signal.aborted) return;
 
         const ov = ovJson.data.overview;
         const catBreakdown = ovJson.data.categoryBreakdown;
@@ -162,10 +172,11 @@ export function DashboardClient({
             ? features.find((f) => f.districtId === districtId)
             : null;
 
+        loadedKeyRef.current = requestKey;
         setData({
           datasetVersion: ov.datasetVersion,
-          districts: initial.districts,
-          categories: initial.categories,
+          districts: catalogRef.current.districts,
+          categories: catalogRef.current.categories,
           year,
           categoryId,
           districtId,
@@ -192,21 +203,22 @@ export function DashboardClient({
           evidence: ov.evidence,
         });
       } catch (err) {
-        if (!cancelled) {
-          setErrorMsg(
-            err instanceof Error ? err.message : "Failed to load dashboard data."
-          );
+        if (signal.aborted || (err instanceof DOMException && err.name === "AbortError")) {
+          return;
         }
+        setErrorMsg(
+          err instanceof Error ? err.message : "Failed to load dashboard data."
+        );
       } finally {
-        if (!cancelled) setLoading(false);
+        if (!signal.aborted) setLoading(false);
       }
     }
 
     refresh();
     return () => {
-      cancelled = true;
+      controller.abort();
     };
-  }, [year, categoryId, districtId, locale, initial, data]);
+  }, [year, categoryId, districtId, locale, retryToken]);
 
   const handleReset = () => {
     setYear(2024);
@@ -492,7 +504,19 @@ export function DashboardClient({
       </Card>
 
       {errorMsg && (
-        <ErrorState title="Dashboard Error" description={errorMsg} />
+        <div className="space-y-2">
+          <ErrorState title="Dashboard Error" description={errorMsg} />
+          <div className="flex justify-end">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setRetryToken((prev) => prev + 1)}
+            >
+              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Retry</span>
+            </Button>
+          </div>
+        </div>
       )}
 
       {/* KPIs */}
