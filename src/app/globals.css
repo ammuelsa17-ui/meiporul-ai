@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/fonts/plus-jakarta-sans-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Sans Tamil";
+  src: url("/fonts/noto-sans-tamil.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* Core Brand Palette */
+  --brand-navy: #0B192C;
+  --brand-teal: #087F8C;
+  --brand-offwhite: #F7F8FA;
+  --brand-amber: #D97706;
+  --brand-slate: #64748B;
+
+  /* Semantic Surface & Text Tokens (Light Theme) */
+  --bg-canvas: #F7F8FA;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #FFFFFF;
+  --bg-subtle: #EEF2F6;
+
+  --text-primary: #0B192C;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --text-on-primary: #FFFFFF;
+
+  --border-default: #CBD5E1;
+  --border-subtle: #E2E8F0;
+
+  /* Interactive & Focus */
+  --action-primary: #076E7A;
+  --action-primary-hover: #055862;
+  --action-secondary: #0B192C;
+  --focus-ring: #087F8C;
+
+  /* Status & Statistical Warnings (Non-safety-judgmental) */
+  --status-warning-bg: #FEF3C7;
+  --status-warning-border: #F59E0B;
+  --status-warning-text: #92400E;
+
+  --status-info-bg: #E0F2FE;
+  --status-info-border: #0284C7;
+  --status-info-text: #075985;
+
+  --status-success-bg: #ECFDF5;
+  --status-success-border: #10B981;
+  --status-success-text: #065F46;
+
+  --status-error-bg: #FEF2F2;
+  --status-error-border: #EF4444;
+  --status-error-text: #991B1B;
+
+  /* Sequential Chart & Map Legend Colors (Teal-Slate-Indigo scale, no red/green safety labels) */
+  --chart-1: #087F8C;
+  --chart-2: #0B192C;
+  --chart-3: #D97706;
+  --chart-4: #64748B;
+  --chart-5: #0284C7;
+
+  --map-1: #E0F2FE;
+  --map-2: #7DD3FC;
+  --map-3: #087F8C;
+  --map-4: #0E4D64;
+  --map-5: #0B192C;
+
+  /* Typography & Motion */
+  --font-sans-en: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans-ta: "Noto Sans Tamil", "Latha", "Tamil Sangam MN", system-ui, sans-serif;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --shadow-sm: 0 1px 2px 0 rgb(11 25 44 / 0.05);
+  --shadow-md: 0 4px 12px -2px rgb(11 25 44 / 0.08);
+  --transition-fast: 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dark {
+  --bg-canvas: #07111E;
+  --bg-surface: #0B192C;
+  --bg-elevated: #11223A;
+  --bg-subtle: #162B47;
+
+  --text-primary: #F1F5F9;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+  --text-on-primary: #FFFFFF;
+
+  --border-default: #263E5E;
+  --border-subtle: #1B304C;
+
+  --action-primary: #1499A8;
+  --action-primary-hover: #1BB2C2;
+  --action-secondary: #1E3A5F;
+  --focus-ring: #38BDF8;
+
+  --status-warning-bg: #451A03;
+  --status-warning-border: #D97706;
+  --status-warning-text: #FDE68A;
+
+  --status-info-bg: #082F49;
+  --status-info-border: #0EA5E9;
+  --status-info-text: #BAE6FD;
+
+  --status-success-bg: #064E3B;
+  --status-success-border: #10B981;
+  --status-success-text: #A7F3D0;
+
+  --status-error-bg: #450A0A;
+  --status-error-border: #F87171;
+  --status-error-text: #FECACA;
+
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+  --shadow-md: 0 6px 16px -2px rgb(0 0 0 / 0.4);
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans-en);
+  overflow-x: hidden;
+}
+
+html[lang="ta"] body {
+  font-family: var(--font-sans-ta), var(--font-sans-en);
+  line-height: 1.65;
+  letter-spacing: 0;
+  overflow-wrap: break-word;
+}
+
+html[lang="ta"] h1,
+html[lang="ta"] h2,
+html[lang="ta"] h3 {
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  aside,
+  header,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}

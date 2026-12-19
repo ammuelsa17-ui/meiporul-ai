@@ -1,0 +1,18 @@
+{
+  "boundaryVersion": "tn-38-datta07-2011c-v1",
+  "sourceRepository": "https://github.com/datta07/INDIAN-SHAPEFILES",
+  "sourceFile": "STATES/TAMIL NADU/TAMIL NADU_DISTRICTS.geojson",
+  "sourceCommit": "master",
+  "license": "MIT",
+  "attribution": "Boundary polygons sourced from datta07/INDIAN-SHAPEFILES (MIT License); mapped to MEIPORUL AI internal TN-INT-01..38 identifiers.",
+  "referenceYear": 2020,
+  "statisticalYears": "2021-2025 (synthetic)",
+  "crs": "EPSG:4326 (WGS84)",
+  "featureCount": 38,
+  "sha256Checksum": "afe282ab8fc35262b20e60f6d9224f3ca40e099766ffe1eded3a70d9f33cfbf6",
+  "transformationSteps": [
+    "Mapped external dtname properties to TN-INT-01..38 via explicit alias table (5 aliases resolved).",
+    "Applied Douglas-Peucker ring simplification (0.0012 deg tolerance, preserving >=4-point closed rings) and rounded coordinates to 4 decimal places.",
+    "Stripped non-essential shapefile attributes; sorted features by districtCode."
+  ]
+}
