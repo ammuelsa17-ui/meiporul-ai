@@ -1,29 +1,48 @@
 # Testing & Verification Guide — MEIPORUL AI
 
-## 1. Automated Unit & Dataset Tests (Phase 2 & Phase 3)
+## 1. Automated Verification Commands
 
-Run Vitest suite with V8 branch coverage:
 ```bash
-npm test
-npm run test:coverage
+npm run db:validate-seed      # Reproducibility & integrity of synthetic dataset
+npm run geo:validate          # 38-district Tamil Nadu GeoJSON validation
+npm run test:coverage         # Vitest unit/integration suite with V8 coverage
+npm run lint                  # ESLint flat config
+npm run typecheck             # TypeScript strict check (tsc --noEmit)
+npm run build                 # Production Next.js build (55 static/SSG pages)
+npx playwright test --workers=1  # Full E2E + axe-core WCAG 2 AA accessibility
 ```
 
-Run dataset reproducibility & integrity validation:
-```bash
-npm run db:validate-seed
-```
+*(Run Playwright with `--workers=1` when Upstash Redis is enabled so parallel workers do not share and trip the `127.0.0.1` rate-limit bucket.)*
 
-### Coverage (Phase 2 & Phase 3)
-- `tests/phase2/master-data.test.ts`: 38 unique districts, EN/TA names, 12 mutually exclusive categories, 4 fictional personas, 5 simulated notification templates.
-- `tests/phase2/dataset-generator.test.ts`: Deterministic seed reproducibility, 190 population rows, 2,280 crime rows, zero duplicates, explicit missingness (`null`), valid zero-count records, curated scenarios A–F & invalid fixtures.
-- `tests/phase2/repository-and-security.test.ts`: Synthetic repository filtering, explicit failure when `supabase` mode lacks credentials, Zod env validation, server-verified session tokens, expiration, and cross-session isolation.
-- `tests/phase3/analytics-and-validation.test.ts`: Crime rates, zero counts, missing/invalid inputs, integer cross-multiplication, weighted statewide rates, incomplete coverage, YoY/zero baselines, tie ranking, compatibility checks.
-- `tests/phase3/comparison-and-claims.test.ts`: Ranking reversal (Scenario A), equal metrics, trend comparison, all 5 claim verdicts, Zod rejection of oversized/malformed claim inputs.
-- `tests/phase3/evidence-explanations-services.test.ts`: Deterministic evidence IDs, EN/TA numerical consistency, repository-to-service integration.
-- `tests/phase3/edge-branches.test.ts`: Claim operator edge branches, blocking comparison errors, bilingual fallback templates.
-- `tests/phase4/i18n-and-routes.test.ts`: Locale validation, 100% EN/TA dictionary key parity, missing-number formatting, all 15 localized routes & sidebar slug integrity, dynamic interactive reversal demo.
+## 2. Unit & Integration Test Suites (17 files, 65/65 tests)
 
-## 2. Database Migration & RLS Integration Status
+- **Phase 2 (`tests/phase2/`):** Master 38 districts & 12 categories, deterministic PRNG seed reproducibility (`190` population rows, `2,280` crime rows, explicit `null` missingness, valid zero-count row), repository contracts & security env validation.
+- **Phase 3 (`tests/phase3/`):** Crime rates, weighted statewide aggregation, YoY edge cases, ranking reversal (Scenario A), all 5 claim verdicts, deterministic evidence IDs, EN/TA numerical consistency, edge branches.
+- **Phase 4 (`tests/phase4/`):** Locale validation, EN/TA dictionary key parity, missing-number formatting, 15 localized routes.
+- **Phase 5–7 (`tests/phase5/`, `phase6/`, `phase7/`):** GeoJSON & analytics APIs, compare/claim APIs, AI insights pipeline, prompt-injection/PII screening, deterministic fallback evaluation.
+- **Phase 8–9 (`tests/phase8/`, `phase9/`):** Demo auth, RBAC, workspace isolation, formula-safe CSV export, report generation.
+- **Phase 10–11 (`tests/phase10/`, `phase11/`):** Production readiness, security headers, adapter failure modes, CSRF origin/Referer checks, trusted-proxy IP resolution, Gemini bounded `503` retry, dataset-version-aware caching.
 
-- **Local PostgreSQL / Supabase Status:** Not running in the local verification environment (`pg_isready` returned no response on port 5432; `supabase` CLI not installed).
-- **Verification Status:** SQL migrations (`0001`–`0003`) and seed SQL (`0001_synthetic_seed.sql`) are **unverified against a live PostgreSQL instance** and must be executed against a target Supabase/PostgreSQL instance before production deployment.
+**Latest Measured Coverage (`npm run test:coverage`):**
+- Statements: **`95.12%`**
+- Branches: **`87.91%`**
+- Functions: **`95.78%`**
+- Lines: **`95.36%`**
+
+## 3. End-to-End & Accessibility Suites (Playwright + `axe-core`)
+
+- `tests/e2e/dashboard-fetch-loop.spec.ts` — EN/TA hydration, zero background refetch loop, year/metric filters, rapid switches, simulated HTTP `500` → `Retry` recovery.
+- `tests/e2e/phase5.spec.ts` — Landing → Dashboard → Explorer (map/table toggle, search, profile panel) & mobile `375px`.
+- `tests/e2e/phase6.spec.ts` — Comparison Lab (reversal & scenarios), Claim Validator (all 5 verdicts), responsive layouts.
+- `tests/e2e/phase7.spec.ts` — AI Insights question → evidence → Tamil switch → clear + NL claim extraction.
+- `tests/e2e/phase8.spec.ts` — Demo sign-in, save comparison/claim, notifications, Admin RBAC, logout, 2-context workspace isolation.
+- `tests/e2e/phase9.spec.ts` — Reports, Methodology, Privacy & Terms WCAG 2 AA checks.
+- `tests/e2e/phase10.spec.ts` — Health readiness, Settings & Admin EN/TA accessibility.
+- `tests/e2e/phase12b.spec.ts` — Self-hosted WOFF2 fonts, mobile drawer focus management, role-aware Admin nav, zero overflow & WCAG 2 AA across `375px`, `390px`, `768px`, `1024px`, `1440px` in EN & TA.
+
+## 4. Live Infrastructure Status
+
+- **Supabase PostgreSQL & RLS:** **Fully verified** live (`0001`–`0004` migrations, `synth-tn-v1.0.0` seed, CRUD, RLS denial for `anon`, 2-session isolation, persistence across restarts).
+- **Upstash Redis:** **Fully verified** live (`PING`, sliding-window rate limits, dataset cache, production `/api/v1/health` `redisConfigured: true`).
+- **Google Gemini (`gemini-3.5-flash-lite`):** **Partially verified** live (English grounded response verified; Tamil upstream transient `503` triggered safe deterministic fallback).
+- **`npm audit`:** Local TLS proxy blocked the latest run (`unable to verify the first certificate`); previous Phase 11F run reported `found 0 vulnerabilities`.

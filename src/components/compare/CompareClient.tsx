@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowLeftRight, Bookmark, Check, Copy, RotateCcw, Scale } from "lucide-react";
 import {
   ComparisonTrendChart,
+  RankReversalSlopegraph,
   SideBySideBarChart,
 } from "@/components/compare/CompareCharts";
 import { EvidenceInspector } from "@/components/evidence/EvidenceInspector";
@@ -502,7 +503,13 @@ export function CompareClient({
           </div>
 
           <div className="flex items-end gap-2">
-            <Button variant="outline" size="sm" onClick={handleSwap} className="h-9 flex-1">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={handleSwap}
+              aria-label={dict.compare.swapDistricts}
+              className="h-9 flex-1"
+            >
               <ArrowLeftRight className="h-3.5 w-3.5" aria-hidden="true" />
               <span className="sr-only sm:not-sr-only">{dict.compare.swapDistricts}</span>
             </Button>
@@ -608,6 +615,34 @@ export function CompareClient({
               }
               message={`${explanation.summary} ${explanation.disclaimer}`}
             />
+
+            {/* Rank-Reversal Slopegraph (Phase 12A Roadmap Feature 1) */}
+            <Card>
+              <CardHeader className="py-3">
+                <CardTitle className="text-sm">
+                  {locale === "ta"
+                    ? "வரிசை தலைகீழ் மாற்றக் காட்சிப்படுத்தல்"
+                    : "Raw Count vs. Population-Adjusted Rank Slopegraph"}
+                </CardTitle>
+                <CardDescription className="text-xs">
+                  {locale === "ta"
+                    ? "மொத்த வழக்குகளின் வரிசை (இடது) மற்றும் ஒரு லட்சத்திற்கான விகிதத்தின் வரிசை (வலது). கோடுகள் குறுக்கிட்டால் மக்கள்தொகை காரணமாக வரிசை மாறியுள்ளது."
+                    : "Links rank by raw registered cases (left) to rank by rate per lakh population (right). Crossing lines show a population-driven ranking reversal."}
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="py-3">
+                <RankReversalSlopegraph
+                  nameA={nameA}
+                  nameB={nameB}
+                  casesA={comparison.districtA.registeredCases}
+                  casesB={comparison.districtB.registeredCases}
+                  rateA={comparison.districtA.ratePerLakh}
+                  rateB={comparison.districtB.ratePerLakh}
+                  reversalDetected={comparison.reversal.reversalDetected}
+                  locale={locale}
+                />
+              </CardContent>
+            </Card>
             <div className="flex flex-wrap items-center justify-end gap-2">
               {!isFixtureMode && (
                 <Button variant="outline" size="sm" onClick={() => void handleSaveComparison()}>

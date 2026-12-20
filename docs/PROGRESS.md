@@ -1,8 +1,8 @@
 # MEIPORUL AI — Implementation Roadmap & Progress Log
 
 **Project:** MEIPORUL AI (மெய்ப்பொருள் AI) — *Beyond Numbers. Towards Truth.*  
-**Competition:** ADAPTIX 2026 — Open Innovation Hackathon, Round 2  
-**Current Phase:** Phase 1 — Foundation & Architecture
+**Competition:** ADAPTIX 2026 — Open Innovation Hackathon (Finalist)  
+**Current Phase:** Post-Phase 12B Finalist Readiness (`main` deployed at https://meiporul-ai-zeta.vercel.app)
 
 ---
 
@@ -20,7 +20,9 @@
 | **Phase 8** | Demo auth (4 personas, HttpOnly opaque sessions, CSRF), RBAC (`DEMO_ADMIN`), Saved Workspace, Notification Centre (simulated previews), Admin Console | **Completed** |
 | **Phase 9** | CSV (formula-safe) & print-friendly PDF report generation, Data Transparency Centre | **Completed** |
 | **Phase 10** | Security hardening (CSP, CSRF, headers), performance optimization, Playwright E2E, axe-core accessibility, readiness validation | **Completed** |
-| **Phase 11** | Final documentation (`API.md`, `SECURITY.md`, `DATASET.md`, `AI_ARCHITECTURE.md`, `TESTING.md`, `DEPLOYMENT.md`, `DEMO_GUIDE.md`, `LICENSES.md`), demo readiness | Pending |
+| **Phase 11** | Live Supabase PostgreSQL/RLS, Upstash Redis, Google Gemini integration, Phase 11E audit & Phase 11F security/reliability hardening | **Completed** (Tamil live Gemini partially verified due to upstream 503; fallback verified) |
+| **Phase 12A–12B** | UX audit, feature roadmap, self-hosted EN/TA WOFF2 fonts, accessible mobile drawer & tooltips, semantic `h1`, role-aware Admin nav, UI/UX polish (`64a63a7`), Dashboard fetch-loop fix (`2377e7d`) | **Completed & Deployed** |
+| **Finalist Polish** | Rank-Reversal Slopegraph in Comparison Lab (`CompareCharts.tsx` / `CompareClient.tsx`), mobile Swap button `aria-label`, docs alignment (`README`, `PROGRESS`, `INTEGRATION_STATUS`, `TESTING`) | **Locally verified** (pending user approval to commit/deploy) |
 
 ---
 
